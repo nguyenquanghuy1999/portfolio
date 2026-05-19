@@ -1,28 +1,69 @@
+import { cn } from "@/lib/utils";
+
 type IconLogoProps = {
   text?: string;
-  fill?: string;
+  width?: string;
+  height?: string;
+  className?: string;
+  animate?: boolean;
 };
 
-export const IconLogo = ({ text, fill }: IconLogoProps) => {
+export const IconLogo = ({
+  text,
+  width = "75",
+  height = "75",
+  className,
+  animate = false,
+}: IconLogoProps) => {
   return (
     <svg
-      className="text-brand"
-      width="75"
-      height="75"
+      className={cn("text-brand", animate && "animate-scale-down")}
+      width={width}
+      height={height}
       viewBox="0 0 360 280"
       xmlns="http://www.w3.org/2000/svg"
     >
       <polygon
-        points="150,15 258,77 258,202 150,265 42,202 42,77"
+        points="180,15 72,77 72,202 180,265 288,202 288,77"
+        className={className}
         style={{
-          fill: `${fill}`,
           stroke: "currentColor",
           strokeWidth: 13,
+          strokeDasharray: animate ? "750" : 0,
+          strokeDashoffset: "750",
         }}
-      />
+      >
+        {animate && (
+          <animate
+            attributeName="stroke-dashoffset"
+            from="750"
+            to="0"
+            dur="1s"
+            fill="freeze"
+          />
+        )}
+      </polygon>
       {text && (
-        <text x="110" y="175" fill="currentColor" fontSize="110">
+        <text
+          x="180"
+          y="145"
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill="currentColor"
+          fontSize="110"
+          opacity={animate ? 0 : 1}
+        >
           {text}
+          {animate && (
+            <animate
+              attributeName="opacity"
+              from="0"
+              to="1"
+              begin="1s"
+              dur="0.7s"
+              fill="freeze"
+            />
+          )}
         </text>
       )}
     </svg>
