@@ -6,7 +6,7 @@ function Nav() {
       {navList.map((navItem, index) => (
         <li
           key={index}
-          className="text-text hover:text-brand desktop:text-[14px] animate-fadeInUp p-5 text-sm text-[19px] opacity-0"
+          className="hover:text-brand desktop:text-[14px] animate-fade-in-up p-5 text-sm text-[19px] opacity-0"
           style={{
             animationDelay: `${index * 0.2}s`,
           }}
