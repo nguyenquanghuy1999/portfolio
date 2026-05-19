@@ -57,8 +57,9 @@
   --breakpoint-desktop: 1024px;
 
   --animate-fadeInUp: fadeInUp 0.4s ease forwards;
+  --animate-spin-reverse: spin-reverse  0.4s ease forwards;
 
-  @keyframes spin--360 {
+  @keyframes spin-reverse {
     to {
       transform: rotate(-360deg);
     }

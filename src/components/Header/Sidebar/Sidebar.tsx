@@ -38,7 +38,7 @@ export default function Sidebar() {
     <Drawer open={open} onOpenChange={setOpen} direction="right">
       <DrawerTrigger onClick={() => setOpen(true)}>
         <IconMenu
-          className={cn(isIconMenuActive && "animate-[spin--360_400ms_ease]")}
+          className={cn(isIconMenuActive && "animate-spin-reverse")}
         />
       </DrawerTrigger>
       <DrawerContent className="bg-surface rounded-none! border-current">
@@ -47,7 +47,7 @@ export default function Sidebar() {
             <Button
               variant="ghost"
               size="icon-lg"
-              className="text-brand relative top-3 right-1 ml-auto animate-[spin_350ms_linear] text-2xl duration-1000"
+              className="text-brand relative top-3 right-1 ml-auto animate-[spin-reverse_350ms_linear] text-2xl duration-1000"
               onClick={() => setIsIconMenuActive(true)}
             >
               X
