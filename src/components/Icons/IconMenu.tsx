@@ -4,7 +4,7 @@ export const IconMenu = ({ className }: { className?: string }) => {
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 448 512"
       width="30px"
-      height="25px"
+      height="30px"
       className={className}
       fill="var(--color-brand)"
     >

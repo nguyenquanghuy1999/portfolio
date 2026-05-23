@@ -10,8 +10,8 @@ type IconLogoProps = {
 
 export const IconLogo = ({
   text,
-  width = "75",
-  height = "75",
+  width = "55",
+  height = "55",
   className,
   animate = false,
 }: IconLogoProps) => {
@@ -20,17 +20,19 @@ export const IconLogo = ({
       className={cn("text-brand", animate && "animate-scale-down")}
       width={width}
       height={height}
-      viewBox="0 0 360 280"
+      viewBox="65 8 230 264"
       xmlns="http://www.w3.org/2000/svg"
     >
       <polygon
         points="180,15 72,77 72,202 180,265 288,202 288,77"
         className={className}
+        strokeLinejoin="round"
+        strokeLinecap="round"
         style={{
           stroke: "currentColor",
           strokeWidth: 13,
           strokeDasharray: animate ? "750" : 0,
-          strokeDashoffset: "750",
+          strokeDashoffset: animate ? "750" : 0,
         }}
       >
         {animate && (

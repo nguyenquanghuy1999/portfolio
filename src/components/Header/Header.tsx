@@ -21,7 +21,9 @@ function Header() {
   return (
     <div
       className={cn(
-        "bg-bg desktop:px-12.5 tablet:px-10 fixed inset-0 flex h-25 items-center justify-between px-6.25 transition-all duration-150 ease-out",
+        "bg-bg fixed inset-0 z-1 flex h-25 items-center justify-between px-6.25 transition-all duration-150 ease-out",
+        "desktop:px-12.5",
+        "tablet:px-10",
         show && "-top-25",
       )}
     >

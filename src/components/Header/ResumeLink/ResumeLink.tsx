@@ -1,19 +1,23 @@
+import { cn } from "@/lib/utils";
 import resume from "../../../assets/files/resume.pdf";
-
-const linkClass = `
-  absolute inset-0
-  rounded-sm border border-current
-  desktop:bg-bg bg-surface text-brand
-  text-center text-sm desktop:leading-9 leading-11
-  transition duration-300
-  hover:-translate-1
-`;
 
 function ResumeLink() {
   return (
-    <div className="desktop:ml-5 desktop:h-9.5 desktop:w-20.25 relative m-auto h-12.75 w-38.25 animate-[fade-in-up_0.3s_ease_0.8s_forwards] rounded-md opacity-0">
-      <div className="bg-brand absolute inset-0 rounded-sm leading-1"></div>
-      <a href={resume} target="_blank" className={linkClass}>
+    <div
+      className={cn(
+        "animate-fade-in-down relative m-auto h-12.5 w-38.25 rounded-md opacity-0 delay-800",
+        "desktop:ml-5 desktop:h-10 desktop:w-20.25",
+      )}
+    >
+      <div className={cn("bg-brand absolute inset-0 rounded-sm")}></div>
+      <a
+        href={resume}
+        target="_blank"
+        className={cn(
+          "text-brand bg-surface absolute inset-0 flex items-center justify-center rounded-sm border border-current text-lg transition duration-300 hover:-translate-1",
+          "desktop:bg-bg desktop:text-sm",
+        )}
+      >
         Resume
       </a>
     </div>
