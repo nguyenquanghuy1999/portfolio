@@ -1,6 +1,13 @@
+import Hero from "./Sections/Hero";
+import Section from "./Sections/Section";
+
 function Home() {
-    return (
-        <h1>Home page</h1>
-    )
+  return (
+    <>
+      <Section>
+        <Hero />
+      </Section>
+    </>
+  );
 }
 export default Home;
