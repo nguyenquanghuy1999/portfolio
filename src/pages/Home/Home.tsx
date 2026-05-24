@@ -8,6 +8,7 @@ function Home() {
         <Hero />
       </Section>
       <p>a</p>
+      <p>b</p>
       
     </>
   );
