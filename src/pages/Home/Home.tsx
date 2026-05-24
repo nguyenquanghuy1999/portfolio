@@ -16,6 +16,7 @@ function Home() {
       <h1>3</h1>
       
     <div>div1</div>
+    <div>div2</div>
       
       
     </>
