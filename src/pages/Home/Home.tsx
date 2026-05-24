@@ -9,6 +9,7 @@ function Home() {
       </Section>
       <p>a</p>
       <p>b</p>
+      <p>c</p>
       
     </>
   );
