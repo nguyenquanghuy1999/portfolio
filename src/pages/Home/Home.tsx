@@ -10,6 +10,8 @@ function Home() {
       <p>a</p>
       <p>b</p>
       <p>c</p>
+
+      <h1>1</h1>
       
     </>
   );
