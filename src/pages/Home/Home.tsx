@@ -7,7 +7,8 @@ function Home() {
       <Section>
         <Hero />
       </Section>
-      <p>abv sdfsdf</p>
+      <p>a</p>
+      
     </>
   );
 }
