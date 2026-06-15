@@ -1,6 +1,6 @@
 import avatar from "@/assets/images/avatar.jpg";
 import { cn } from "@/lib/utils";
-import { useEffect, useRef, useState } from "react";
+import ScrollReveal from "./ScrollReveal";
 import SectionTitle from "./SectionTitle";
 
 const paragraphs = [
@@ -21,31 +21,8 @@ const skills = [
 ];
 
 function About() {
-  const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsVisible(entry.isIntersecting),
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
   return (
-    <div
-      ref={ref}
-      className={cn(
-        "translate-y-25 opacity-0 transition duration-1000 ease-in-out",
-        isVisible && "translate-y-0 opacity-100",
-      )}
-    >
+    <ScrollReveal>
       <SectionTitle number={"01"} title="About Me" />
       <div className={cn("flex flex-col justify-between", "desktop:flex-row")}>
         <div className={cn("mr-0", "desktop:mr-10")}>
@@ -62,9 +39,12 @@ function About() {
             {skills.map((skill, index) => (
               <li
                 key={index}
-                className={cn("mb-1 w-[50%] text-sm", "tablet:w-42.5")}
+                className={cn(
+                  "relative mb-1 w-[50%] pl-5 text-sm",
+                  "tablet:w-42.5",
+                )}
               >
-                <span className="text-brand">▹</span>
+                <span className="text-brand absolute left-0">▹</span>
                 {skill}
               </li>
             ))}
@@ -73,7 +53,8 @@ function About() {
 
         <div
           className={cn(
-            "group relative m-auto mt-13 size-75 *:transition *:duration-300 *:ease-in-out",
+            "group relative m-auto mt-13 size-69 *:transition *:duration-300 *:ease-in-out",
+            "tablet:size-75",
             "desktop:m-0",
           )}
         >
@@ -90,7 +71,7 @@ function About() {
           />
         </div>
       </div>
-    </div>
+    </ScrollReveal>
   );
 }
 export default About;
