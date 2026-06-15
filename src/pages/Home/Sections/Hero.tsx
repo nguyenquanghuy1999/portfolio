@@ -23,7 +23,7 @@ function Hero() {
           "desktop:text-[80px] desktop:delay-1200",
         )}
       >
-        Huy Nguyen
+        Huy Nguyen.
       </h1>
       <h2
         className={cn(
@@ -32,7 +32,7 @@ function Hero() {
           "desktop:text-[80px] desktop:delay-1400",
         )}
       >
-        I build things for the web
+        I build things for the web.
       </h2>
       <p
         className={cn(
