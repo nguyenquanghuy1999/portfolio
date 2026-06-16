@@ -20,9 +20,9 @@ export const jobs = [
       "Developed and customized enterprise applications on Microsoft Power Platform using HTML, CSS, and JavaScript to implement advanced features beyond the platform’s default capabilities.",
       "Designed and built user interfaces, forms, UI components, and business logic with a strong focus on user experience, scalability, and maintainability of the system.",
       "Integrated APIs from ERP and CRM systems within the Microsoft ecosystem to synchronize and exchange data for business process workflows within the applications",
-      "Built and implemented automated workflow systems for leave management, travel expense approvals, and payroll notifications, transforming manual operational processes into digitized workflows.",
-      " Optimized and automated internal business processes, reducing processing time, improving operational efficiency, and enhancing transparency across departments.",
-      " Collaborated with stakeholders to analyze requirements, propose technical solutions, and deliver applications that meet real business needs.",
+      "Built and implemented automated workflow systems, including leave management, travel expense approvals, payroll notifications, and other business processes, transforming manual operations into digitized workflows.",
+      "Optimized and automated internal business processes, reducing processing time, improving operational efficiency, and enhancing transparency across departments.",
+      "Collaborated with stakeholders to analyze requirements, propose technical solutions, and deliver applications that meet real business needs.",
     ],
   },
 ];
