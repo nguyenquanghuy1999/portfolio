@@ -3,6 +3,7 @@ import About from "./Sections/About";
 import Experience from "./Sections/Experience";
 import Hero from "./Sections/Hero";
 import Section from "./Sections/Section";
+import Projects from "./Sections/Projects";
 
 function Home() {
   return (
@@ -21,6 +22,9 @@ function Home() {
         )}
       >
         <Experience />
+      </Section>
+      <Section>
+        <Projects />
       </Section>
     </>
   );
