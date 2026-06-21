@@ -7,10 +7,11 @@ import {
   DrawerHeader,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import Nav from "../Nav";
-import ResumeLink from "../ResumeLink";
-import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import ButtonLink from "../../ButtonLink";
+import Nav from "../Nav";
+import Resume from "@/assets/files/resume.pdf";
 
 export default function Sidebar() {
   const [open, setOpen] = useState(false);
@@ -53,7 +54,14 @@ export default function Sidebar() {
           </DrawerClose>
         </DrawerHeader>
         <Nav />
-        <ResumeLink />
+        <ButtonLink
+          title="Resume"
+          href={Resume}
+          className={{
+            root: "h-12.5 w-38.25",
+          }}
+          animate
+        />
       </DrawerContent>
     </Drawer>
   );

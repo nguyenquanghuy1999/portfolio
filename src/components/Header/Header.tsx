@@ -1,9 +1,10 @@
 import Sidebar from "./Sidebar";
 import Logo from "./Logo";
 import Nav from "./Nav";
-import ResumeLink from "./ResumeLink";
+import ButtonLink from "../ButtonLink";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import Resume from "@/assets/files/resume.pdf";
 
 function Header() {
   const [show, setShow] = useState(false);
@@ -30,7 +31,15 @@ function Header() {
       <Logo />
       <div className="desktop:flex hidden items-center">
         <Nav />
-        <ResumeLink />
+        <ButtonLink
+          title="Resume"
+          href={Resume}
+          className={{
+            root: cn("ml-5 h-10 w-20.25"),
+            link: cn("bg-bg text-sm"),
+          }}
+          animate
+        />
       </div>
       <div className="desktop:hidden block">
         <Sidebar />

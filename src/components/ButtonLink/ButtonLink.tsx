@@ -1,26 +1,36 @@
 import { cn } from "@/lib/utils";
-import resume from "../../../assets/files/resume.pdf";
 
-function ResumeLink() {
+type ButtonLinkProps = {
+  title: string;
+  href: string;
+  className?: {
+    root?: string;
+    link?: string;
+  };
+  animate?: boolean;
+};
+
+function ButtonLink({ title, href, className, animate }: ButtonLinkProps) {
   return (
     <div
       className={cn(
-        "animate-fade-in-down relative m-auto h-12.5 w-38.25 rounded-md opacity-0 delay-800",
-        "desktop:ml-5 desktop:h-10 desktop:w-20.25",
+        "relative m-auto rounded-md",
+        animate && "animate-fade-in-down opacity-0 delay-800",
+        className?.root,
       )}
     >
       <div className={cn("bg-brand absolute inset-0 rounded-sm")}></div>
       <a
-        href={resume}
+        href={href}
         target="_blank"
         className={cn(
           "text-brand bg-surface absolute inset-0 flex items-center justify-center rounded-sm border border-current text-lg transition duration-300 hover:-translate-1",
-          "desktop:bg-bg desktop:text-sm",
+          className?.link,
         )}
       >
-        Resume
+        {title}
       </a>
     </div>
   );
 }
-export default ResumeLink;
+export default ButtonLink;
