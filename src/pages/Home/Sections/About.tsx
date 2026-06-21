@@ -1,6 +1,5 @@
 import avatar from "@/assets/images/avatar.jpg";
 import { cn } from "@/lib/utils";
-import ScrollReveal from "./ScrollReveal";
 import SectionTitle from "./SectionTitle";
 
 const paragraphs = [
@@ -22,7 +21,7 @@ const skills = [
 
 function About() {
   return (
-    <ScrollReveal>
+    <>
       <SectionTitle number={"01"} title="About Me" />
       <div className={cn("flex flex-col justify-between", "desktop:flex-row")}>
         <div className={cn("mr-0", "desktop:mr-10")}>
@@ -71,7 +70,7 @@ function About() {
           />
         </div>
       </div>
-    </ScrollReveal>
+    </>
   );
 }
 export default About;

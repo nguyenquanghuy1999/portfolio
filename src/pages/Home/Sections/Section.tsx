@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
+import ScrollReveal from "./ScrollReveal";
 
 type SectionProps = {
   children: ReactNode;
@@ -18,7 +19,7 @@ function Section({ children, className, id }: SectionProps) {
         className,
       )}
     >
-      {children}
+      <ScrollReveal>{children}</ScrollReveal>
     </div>
   );
 }

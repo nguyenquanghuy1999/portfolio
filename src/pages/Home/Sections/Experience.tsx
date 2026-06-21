@@ -1,8 +1,7 @@
+import { jobs } from "@/data";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import SectionTitle from "./SectionTitle";
-import ScrollReveal from "./ScrollReveal";
-import { jobs } from "@/data";
 
 function Experience() {
   const [tabItemCurrent, setTabItemCurrent] = useState(jobs[0].company);
@@ -20,7 +19,7 @@ function Experience() {
   useEffect(() => {
     const checkScreen = () => {
       setIsMobile(window.innerWidth < 768);
-    };  
+    };
     checkScreen();
 
     window.addEventListener("resize", checkScreen);
@@ -47,7 +46,7 @@ function Experience() {
   };
 
   return (
-    <ScrollReveal>
+    <>
       <SectionTitle number={"02"} title="Experience" />
       <div className={cn("flex flex-col", "tablet:flex-row")}>
         <ul
@@ -103,7 +102,7 @@ function Experience() {
           </ul>
         </div>
       </div>
-    </ScrollReveal>
+    </>
   );
 }
 export default Experience;
