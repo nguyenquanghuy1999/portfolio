@@ -1,12 +1,10 @@
-import { useNavigate } from "react-router";
 import { IconLogo } from "../../Icons/IconLogo";
 
 function Logo() {
-  const navigate = useNavigate();
   return (
     <div
       className="relative h-17 hover:cursor-pointer"
-      onClick={() => navigate(0)}
+      onClick={() => (window.location.href = "/")}
     >
       <div className="absolute mt-2">
         <IconLogo className="fill-(--color-brand)" />
