@@ -26,3 +26,5 @@ export const jobs = [
     ],
   },
 ];
+
+export const email = "huyquang1013@gmail.com";
