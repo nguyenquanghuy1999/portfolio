@@ -15,15 +15,15 @@ import Resume from "@/assets/files/resume.pdf";
 
 export default function Sidebar() {
   const [open, setOpen] = useState(false);
-  const [isIconMenuActive, setIsIconMenuActive] = useState(false);
+  const [isMenuActive, setIsMenuActive] = useState(false);
 
   useEffect(() => {
-    if (isIconMenuActive) {
+    if (isMenuActive) {
       setTimeout(() => {
-        setIsIconMenuActive(false);
+        setIsMenuActive(false);
       }, 400);
     }
-  }, [isIconMenuActive]);
+  }, [isMenuActive]);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1024px)");
@@ -38,7 +38,12 @@ export default function Sidebar() {
   return (
     <Drawer open={open} onOpenChange={setOpen} direction="right">
       <DrawerTrigger onClick={() => setOpen(true)}>
-        <IconMenu className={cn(isIconMenuActive && "animate-spin-reverse")} />
+        <IconMenu
+          className={cn(
+            "hover:cursor-pointer",
+            isMenuActive && "animate-spin-reverse",
+          )}
+        />
       </DrawerTrigger>
       <DrawerContent className="bg-surface rounded-none! border-current">
         <DrawerHeader>
@@ -46,14 +51,14 @@ export default function Sidebar() {
             <Button
               variant="ghost"
               size="icon-lg"
-              className="text-brand relative top-3 right-1 ml-auto animate-[spin-reverse_350ms_linear] text-3xl duration-1000"
-              onClick={() => setIsIconMenuActive(true)}
+              className="text-brand hover:bg-surface hover:text-brand relative top-3 right-1 ml-auto animate-[spin_400ms_ease-out] text-3xl duration-1000 hover:cursor-pointer"
+              onClick={() => setIsMenuActive(true)}
             >
               X
             </Button>
           </DrawerClose>
         </DrawerHeader>
-        <Nav />
+        <Nav onItemClick={() => setOpen(false)} />
         <ButtonLink
           title="Resume"
           href={Resume}
