@@ -6,7 +6,7 @@ function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header />
-      <div className="mt-25">{children}</div>
+      {children}
       <Footer />
     </>
   );

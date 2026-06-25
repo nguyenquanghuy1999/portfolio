@@ -2,12 +2,7 @@ import { cn } from "@/lib/utils";
 
 function Hero() {
   return (
-    <div
-      className={cn(
-        "mt-12.5",
-        "2xl:flex 2xl:h-full 2xl:flex-col 2xl:justify-center",
-      )}
-    >
+    <>
       <p
         className={cn(
           "text-brand animate-fade-in-up opacity-0 delay-200",
