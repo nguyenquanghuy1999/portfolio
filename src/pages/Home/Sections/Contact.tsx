@@ -1,4 +1,5 @@
 import ButtonLink from "@/components/ButtonLink";
+import { email } from "@/data";
 
 function Contact() {
   return (
@@ -18,7 +19,7 @@ function Contact() {
 
       <ButtonLink
         title="Say Hello"
-        href="mailto:huyquang1013@gmail.com"
+        href={`mailto:${email}`}
         className={{ root: "mt-10 h-13.75 w-34", link: "bg-bg text-base" }}
       />
     </div>
