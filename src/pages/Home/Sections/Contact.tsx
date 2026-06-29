@@ -20,7 +20,7 @@ function Contact() {
       <ButtonLink
         title="Say Hello"
         href={`mailto:${email}`}
-        className={{ root: "mt-10 h-13.75 w-34", link: "bg-bg text-base" }}
+        className="h-13.75 min-w-34 text-base"
       />
     </div>
   );

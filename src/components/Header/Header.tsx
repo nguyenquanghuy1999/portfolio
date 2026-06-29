@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import ButtonLink from "../ButtonLink";
 import Logo from "./Logo";
 import Nav from "./Nav";
-import Sidebar from "./Sidebar";
+import Menu from "./Menu";
 
 function Header() {
   const [hidden, setHidden] = useState(false);
@@ -47,18 +47,12 @@ function Header() {
       <Logo />
       <div className="desktop:flex hidden items-center">
         <Nav />
-        <ButtonLink
-          title="Resume"
-          href={Resume}
-          className={{
-            root: cn("ml-5 h-10 w-20.25"),
-            link: cn("bg-bg text-sm"),
-          }}
-          animate
-        />
+        <div className="ml-3.75">
+          <ButtonLink title="Resume" href={Resume} target="_blank" />
+        </div>
       </div>
       <div className="desktop:hidden block">
-        <Sidebar />
+        <Menu />
       </div>
     </div>
   );
