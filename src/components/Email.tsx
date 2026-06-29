@@ -1,8 +1,14 @@
 import { email } from "@/data";
+import { cn } from "@/lib/utils";
 
-function Email() {
+function Email({ animate = true }: { animate?: boolean }) {
   return (
-    <div className="desktop:flex animate-fade-in-up fixed right-10.75 bottom-0 hidden flex-col items-center opacity-0 delay-1800">
+    <div
+      className={cn(
+        "desktop:flex fixed right-10.75 bottom-0 hidden flex-col items-center",
+        animate && "animate-fade-in-up opacity-0 delay-1800",
+      )}
+    >
       <a
         href={`mailto:${email}`}
         className="hover:text-brand p-2.5 text-[15px] transition duration-150 ease-in [writing-mode:vertical-rl] hover:-translate-y-1"
