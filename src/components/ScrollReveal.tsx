@@ -24,7 +24,7 @@ function ScrollReveal({ children }: { children: ReactNode }) {
     <div
       ref={ref}
       className={cn(
-        "translate-y-25 opacity-0 transition duration-1000 ease-in-out",
+        "translate-y-12.5 opacity-0 transition duration-500 ease-in",
         isVisible && "translate-y-0 opacity-100",
       )}
     >
