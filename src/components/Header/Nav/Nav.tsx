@@ -1,35 +1,32 @@
 import { cn } from "@/lib/utils";
-import { useState, type MouseEvent } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 
 const navList = ["About", "Experience", "Work", "Contact"];
 
-type NavProps = { onItemClick?: () => void };
+type NavProps = {
+  onItemClick?: () => void;
+};
 
 function Nav({ onItemClick }: NavProps) {
-  const [navIndex, setNavIndex] = useState<number | null>();
-
-  const handleNavItemClick = (
-    e: MouseEvent<HTMLAnchorElement>,
-    navItem: string,
-    index: number,
-  ) => {
-    const currentNavItem = navItem.toLowerCase();
-    e.currentTarget.href = `#${currentNavItem}`;
-    onItemClick?.();
-    setNavIndex(index);
-    setTimeout(
-      () =>
-        document.getElementById(currentNavItem)?.scrollIntoView({
-          behavior: "smooth",
-        }),
-      100,
-    );
-  };
+  const [navIndex, setNavIndex] = useState<number | null>(null);
+  const navigate = useNavigate();
   
+  const pathname = location.pathname;
+  const shouldAnimate = pathname === "/";
+
+  const handleNavItemClick = (index: number) => {
+    if (pathname !== "/") {
+      navigate("/");
+    }
+    setNavIndex(index);
+    onItemClick?.();
+  };
+
   return (
     <ul
       className={cn(
-        "mt-12.5 flex-col text-center hover:cursor-pointer",
+        "w-full flex-col text-center hover:cursor-pointer",
         "desktop:flex desktop:flex-row desktop:mt-0",
       )}
     >
@@ -37,18 +34,21 @@ function Nav({ onItemClick }: NavProps) {
         <li
           key={index}
           className={cn(
-            "hover:text-brand text-heading animate-fade-in-down text-lg opacity-0 transition duration-300 ease-in",
+            "hover:text-brand text-heading text-lg",
             "tablet:text-lg",
             "desktop:text-sm",
+            shouldAnimate &&
+              "animate-fade-in-down opacity-0 transition duration-300 ease-in",
             navIndex === index && "text-brand",
           )}
           style={{
-            animationDelay: `${index * 0.2}s`,
+            animationDelay: shouldAnimate ? `${index * 0.2}s` : "",
           }}
         >
           <a
             className="block p-5"
-            onClick={(e) => handleNavItemClick(e, navItem, index)}
+            href={`#${navItem.toLowerCase()}`}
+            onClick={() => handleNavItemClick(index)}
           >
             <span
               className={cn(
