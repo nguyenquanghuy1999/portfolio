@@ -3,7 +3,7 @@ import { email } from "@/data";
 
 function Contact() {
   return (
-    <div className="text-center">
+    <div className="flex flex-col items-center">
       <h2 className="text-brand">
         <span className="mr-1">04. </span>
         What’s Next?
@@ -12,7 +12,7 @@ function Contact() {
       <h2 className="text-heading text-[clamp(40px,5vw,60px)] font-medium">
         Get In Touch
       </h2>
-      <p className="mt-2.5 text-[17px]">
+      <p className="mt-2.5 mb-10 text-center text-[17px]">
         Have a sweet project in mind or just want to say hi? Feel free to send
         me a message!
       </p>
