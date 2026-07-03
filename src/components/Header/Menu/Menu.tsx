@@ -75,7 +75,7 @@ export default function Menu() {
       <div className="relative z-2">
         {open ? (
           <button
-            className="text-brand absolute right-0 -mr-2.5 h-fit translate-y-[-50%] animate-spin cursor-pointer p-2.5 text-[30px]"
+            className="text-brand animate-half-spin absolute right-0 -mr-2.5 h-fit translate-y-[-50%] cursor-pointer p-2.5 text-[30px]"
             onClick={closeMenu}
           >
             <RiCloseLargeFill />
@@ -86,7 +86,7 @@ export default function Menu() {
             onClick={openMenu}
           >
             <IconMenu
-              className={cn(isIconMenuActive && "animate-spin-reverse")}
+              className={cn(isIconMenuActive && "animate-half-spin-reverse")}
               onAnimationEnd={() => setIsIconMenuActive(false)}
             />
           </button>
