@@ -1,38 +1,24 @@
+import Resume from "@/assets/files/resume.pdf";
 import { IconMenu } from "@/components/Icons/IconMenu";
-import { Button } from "@/components/ui/button";
-import { createPortal } from "react-dom";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { RiCloseLargeFill } from "react-icons/ri";
 import ButtonLink from "../../ButtonLink";
 import Nav from "../Nav";
-import Resume from "@/assets/files/resume.pdf";
 
 export default function Menu() {
   const [open, setOpen] = useState(false);
-  const [isMenuActive, setIsMenuActive] = useState(false);
-
-  useEffect(() => {
-    if (isMenuActive) {
-      setTimeout(() => {
-        setIsMenuActive(false);
-      }, 400);
-    }
-  }, [isMenuActive]);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isIconMenuActive, setIsIconMenuActive] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1024px)");
-    const closeDrawerOnDesktop = () => setOpen(false);
-    media.addEventListener("change", closeDrawerOnDesktop);
+    const closeMenuOnDesktop = () => setOpen(false);
+    media.addEventListener("change", closeMenuOnDesktop);
 
     return () => {
-      media.removeEventListener("change", closeDrawerOnDesktop);
+      media.removeEventListener("change", closeMenuOnDesktop);
     };
   }, []);
 
@@ -43,56 +29,96 @@ export default function Menu() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const handleAnimationEnd = () => {
+    if (!open) {
+      setIsVisible(false);
+    }
+  };
+
+  const openMenu = () => {
+    setIsVisible(true);
+    setOpen(true);
+  };
+
+  const closeMenu = () => {
+    setOpen(false);
+    setIsIconMenuActive(true);
+  };
+
   const Overlay = () =>
     createPortal(
       <div
-        className="fixed inset-0 z-40 bg-black/10 backdrop-blur-xs"
-        onClick={() => setOpen(false)}
-      />,
+        className="fixed inset-0 backdrop-blur-[5px]"
+        onClick={closeMenu}
+      ></div>,
       document.body,
     );
 
   return (
     <>
-      {open && <Overlay />}
-      <Drawer
-        open={open}
-        onOpenChange={setOpen}
-        direction="right"
-        modal={false}
-      >
-        <DrawerTrigger>
-          <IconMenu
-            className={cn(
-              "hover:cursor-pointer",
-              isMenuActive && "animate-spin-reverse",
-            )}
-          />
-        </DrawerTrigger>
-        <DrawerContent className="bg-surface rounded-none! border-current">
-          <DrawerHeader>
-            <DrawerClose asChild>
-              <Button
-                variant="ghost"
-                size="icon-lg"
-                className="text-brand hover:bg-surface hover:text-brand relative right-1 ml-auto animate-[spin_400ms_ease-out] px-4 py-7 text-3xl duration-1000 hover:cursor-pointer"
-                onClick={() => setIsMenuActive(true)}
-              >
-                X
-              </Button>
-            </DrawerClose>
-          </DrawerHeader>
-          <div className="my-12.5 flex h-full flex-col items-center justify-evenly">
-            <Nav onItemClick={() => setOpen(false)} />
-            <ButtonLink
-              title="Resume"
-              target="_blank"
-              href={Resume}
-              className="bg-surface h-12.5 min-w-38.25 text-lg"
+      <div className="relative z-2">
+        {open ? (
+          <button
+            className="text-brand absolute right-0 -mr-2.5 h-fit translate-y-[-50%] animate-spin cursor-pointer p-2.5 text-[30px]"
+            onClick={closeMenu}
+          >
+            <RiCloseLargeFill />
+          </button>
+        ) : (
+          <button
+            className="absolute right-0 -mr-2.5 translate-y-[-50%] cursor-pointer p-2.5"
+            onClick={openMenu}
+          >
+            <IconMenu
+              className={cn(isIconMenuActive && "animate-spin-reverse")}
+              onAnimationEnd={() => setIsIconMenuActive(false)}
             />
+          </button>
+        )}
+      </div>
+      {open && <Overlay />}
+      {isVisible && (
+        <>
+          <div className="fixed top-0 right-0 h-dvh w-[70%] md:w-[50%]">
+            <div
+              key={open ? "open" : "close"}
+              className={cn(
+                "bg-surface absolute right-0 h-full w-full",
+                open ? "animate-slide-in-right" : "animate-slide-out-right",
+              )}
+              onAnimationEnd={handleAnimationEnd}
+            >
+              <div className="flex h-full flex-col items-center justify-evenly py-25 md:py-12.5">
+                <Nav onItemClick={closeMenu} />
+                <div className="p-5">
+                  <ButtonLink
+                    title="Resume"
+                    target="_blank"
+                    href={Resume}
+                    className="bg-surface h-12.5 min-w-38.25 text-lg"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
-        </DrawerContent>
-      </Drawer>
+        </>
+      )}
     </>
   );
 }

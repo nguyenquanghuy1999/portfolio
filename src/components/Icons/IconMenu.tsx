@@ -1,4 +1,7 @@
-export const IconMenu = ({ className }: { className?: string }) => {
+export const IconMenu = ({
+  className,
+  ...props
+}: React.SVGProps<SVGSVGElement>) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -7,6 +10,7 @@ export const IconMenu = ({ className }: { className?: string }) => {
       height="30px"
       className={className}
       fill="var(--color-brand)"
+      {...props}
     >
       <path
         d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32
