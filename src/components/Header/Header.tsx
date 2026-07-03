@@ -41,7 +41,7 @@ function Header() {
         hidden && "-top-25",
         isOnTop
           ? "bg-bg h-25 shadow-none"
-          : "bg-[rgba(10, 25, 47, 0.85)] h-17.5 shadow-lg backdrop-filter-[blur(10px)]",
+          : "bg-[rgba(10, 25, 47, 0.85)] h-17.5 shadow-lg backdrop-blur-[10px]",
       )}
     >
       <Logo />
