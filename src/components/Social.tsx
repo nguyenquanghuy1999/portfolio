@@ -26,10 +26,10 @@ function Social({ variant, animate = true }: SocialProps) {
   return (
     <ul
       className={cn(
-        "desktop:block fixed bottom-0 left-10.75 hidden",
+        "lg:block fixed bottom-0 left-10.75 hidden",
         animate && "animate-fade-in-up opacity-0 delay-1800",
         isInline &&
-          "desktop:hidden static flex animate-none justify-center opacity-100",
+          "lg:hidden static flex animate-none justify-center opacity-100",
       )}
     >
       {socialMedia.map(({ name, icon: Icon, href }, index) => {

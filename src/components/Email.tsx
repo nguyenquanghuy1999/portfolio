@@ -5,7 +5,7 @@ function Email({ animate = true }: { animate?: boolean }) {
   return (
     <div
       className={cn(
-        "desktop:flex fixed right-10.75 bottom-0 hidden flex-col items-center",
+        "lg:flex fixed right-10.75 bottom-0 hidden flex-col items-center",
         animate && "animate-fade-in-up opacity-0 delay-1800",
       )}
     >

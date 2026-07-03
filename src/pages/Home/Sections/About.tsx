@@ -23,25 +23,19 @@ function About() {
   return (
     <>
       <SectionTitle number={"01"} title="About Me" />
-      <div className={cn("flex flex-col justify-between", "desktop:flex-row")}>
-        <div className={cn("mr-0", "desktop:mr-10")}>
+      <div className={cn("flex flex-col justify-between lg:flex-row")}>
+        <div className={cn("mr-0 lg:mr-10")}>
           {paragraphs.map((text, index) => (
-            <p
-              key={index}
-              className={cn("mb-3.75 w-full", "desktop:max-w-125")}
-            >
+            <p key={index} className={cn("mb-3.75 w-full lg:max-w-125")}>
               {text}
             </p>
           ))}
 
-          <ul className={cn("mt-5 flex w-full flex-wrap", "tablet:w-100")}>
+          <ul className={cn("mt-5 flex w-full flex-wrap md:w-100")}>
             {skills.map((skill, index) => (
               <li
                 key={index}
-                className={cn(
-                  "relative mb-1 w-[50%] pl-5 text-sm",
-                  "tablet:w-42.5",
-                )}
+                className={cn("relative mb-1 w-[50%] pl-5 text-sm md:w-42.5")}
               >
                 <span className="text-brand absolute left-0">▹</span>
                 {skill}
@@ -52,14 +46,12 @@ function About() {
 
         <div
           className={cn(
-            "group relative m-auto mt-13 size-69 *:transition *:duration-300 *:ease-in-out",
-            "tablet:size-75",
-            "desktop:m-0",
+            "group relative m-auto mt-13 size-69 *:transition *:duration-300 *:ease-in-out md:size-75 lg:m-0",
           )}
         >
           <div
             className={cn(
-              "absolute inset-0 translate-4 rounded-md border-2 border-(--color-brand) group-hover:translate-5",
+              "border-brand absolute inset-0 translate-4 rounded-md border-2 group-hover:translate-5",
             )}
           ></div>
           <img

@@ -35,9 +35,7 @@ function Header() {
   return (
     <div
       className={cn(
-        "fixed inset-0 z-1 flex items-center justify-between px-6.25 transition-all duration-300 ease-in-out",
-        "desktop:px-12.5",
-        "tablet:px-10",
+        "fixed inset-0 z-1 flex items-center justify-between px-6.25 transition-all duration-300 ease-in-out md:px-10 lg:px-12.5",
         hidden && "-top-25",
         isOnTop
           ? "bg-bg h-25 shadow-none"
@@ -45,13 +43,13 @@ function Header() {
       )}
     >
       <Logo />
-      <div className="desktop:flex hidden items-center">
+      <div className="hidden items-center lg:flex">
         <Nav />
         <div className="ml-3.75">
           <ButtonLink title="Resume" href={Resume} target="_blank" />
         </div>
       </div>
-      <div className="desktop:hidden block">
+      <div className="block lg:hidden">
         <Menu />
       </div>
     </div>

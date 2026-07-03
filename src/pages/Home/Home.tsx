@@ -1,4 +1,5 @@
-import { cn } from "@/lib/utils";
+import Email from "@/components/Email";
+import Social from "@/components/Social";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 import About from "./Sections/About";
@@ -7,8 +8,6 @@ import Experience from "./Sections/Experience";
 import Hero from "./Sections/Hero";
 import Projects from "./Sections/Projects";
 import Section from "./Sections/Section";
-import Social from "@/components/Social";
-import Email from "@/components/Email";
 
 function Home() {
   const { hash } = useLocation();
@@ -29,11 +28,7 @@ function Home() {
       </Section>
       <Section
         id="experience"
-        className={cn(
-          "max-w-175",
-          "tablet:max-w-full",
-          "desktop:px-0 desktop:max-w-175",
-        )}
+        className="max-w-175 md:max-w-full lg:max-w-175 lg:px-0"
       >
         <Experience />
       </Section>

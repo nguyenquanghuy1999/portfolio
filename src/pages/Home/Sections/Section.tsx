@@ -13,9 +13,7 @@ function Section({ children, className, id }: SectionProps) {
     <div
       id={id}
       className={cn(
-        "m-auto flex max-w-250 flex-col px-6.25 py-15",
-        "tablet:px-12.5",
-        "desktop:py-25",
+        "m-auto flex max-w-250 flex-col px-6.25 py-15 md:px-12.5 lg:py-25",
         className,
       )}
     >

@@ -48,17 +48,15 @@ function Experience() {
   return (
     <>
       <SectionTitle number={"02"} title="Experience" />
-      <div className={cn("flex flex-col", "tablet:flex-row")}>
+      <div className={cn("flex flex-col md:flex-row")}>
         <ul
           className={cn(
-            "relative flex overflow-auto",
-            "tablet:flex-col tablet:overflow-visible",
+            "relative flex overflow-auto md:flex-col md:overflow-visible",
           )}
         >
           <span
             className={cn(
-              "bg-brand absolute bottom-0 h-0.5 w-[50%] rounded-2xl transition-all duration-300 ease-out",
-              "tablet:h-12.5 tablet:top-0 tablet:w-0.5",
+              "bg-brand absolute bottom-0 h-0.5 w-[50%] rounded-2xl transition-all duration-300 ease-out md:top-0 md:h-12.5 md:w-0.5",
             )}
             style={isMobile ? { left: line.left } : { top: line.top }}
           ></span>
@@ -69,9 +67,8 @@ function Experience() {
                 tabRefs.current[index] = el;
               }}
               className={cn(
-                "flex h-12.5 min-w-[50%] cursor-pointer items-center justify-center border-b-2 border-b-[#233554] transition duration-300 ease-out",
-                "tablet:border-l-2 tablet:border-l-[#233554] tablet:border-b-0 tablet:text-left tablet:w-34.5 tablet:pl-4 tablet:justify-start",
-                "hover:text-brand hover:bg-surface",
+                "hover:text-brand hover:bg-surface flex h-12.5 min-w-[50%] cursor-pointer items-center justify-center border-b-2 border-b-[#233554] transition duration-300 ease-out",
+                "md:w-34.5 md:justify-start md:border-b-0 md:border-l-2 md:border-l-[#233554] md:pl-4 md:text-left",
                 tabItemCurrent === job.company && "bg-surface text-brand",
               )}
               onClick={() => handleTabItemClick(job.company, index)}
@@ -83,8 +80,7 @@ function Experience() {
 
         <div
           className={cn(
-            "mt-7",
-            "tablet:px-5 tablet:mt-0",
+            "mt-7 md:mt-0 md:px-5",
             tabPaneActive && "animate-fade-in",
           )}
         >

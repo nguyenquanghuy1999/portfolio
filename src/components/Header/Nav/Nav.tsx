@@ -11,7 +11,7 @@ type NavProps = {
 function Nav({ onItemClick }: NavProps) {
   const [navIndex, setNavIndex] = useState<number | null>(null);
   const navigate = useNavigate();
-  
+
   const pathname = location.pathname;
   const shouldAnimate = pathname === "/";
 
@@ -26,17 +26,14 @@ function Nav({ onItemClick }: NavProps) {
   return (
     <ul
       className={cn(
-        "w-full flex-col text-center hover:cursor-pointer",
-        "desktop:flex desktop:flex-row desktop:mt-0",
+        "w-full flex-col text-center hover:cursor-pointer lg:mt-0 lg:flex lg:flex-row",
       )}
     >
       {navList.map((navItem, index) => (
         <li
           key={index}
           className={cn(
-            "hover:text-brand text-heading text-lg",
-            "tablet:text-lg",
-            "desktop:text-sm",
+            "hover:text-brand text-heading text-lg md:text-lg lg:text-sm",
             shouldAnimate &&
               "animate-fade-in-down opacity-0 transition duration-300 ease-in",
             navIndex === index && "text-brand",
@@ -51,10 +48,7 @@ function Nav({ onItemClick }: NavProps) {
             onClick={() => handleNavItemClick(index)}
           >
             <span
-              className={cn(
-                "text-brand block text-base",
-                "desktop:text-sm desktop:inline",
-              )}
+              className={cn("text-brand block text-base lg:inline lg:text-sm")}
             >{`0${index + 1}. `}</span>
             {navItem}
           </a>
