@@ -26,10 +26,10 @@ function Social({ variant, animate = true }: SocialProps) {
   return (
     <ul
       className={cn(
-        "lg:block fixed bottom-0 left-10.75 hidden",
+        "fixed bottom-0 left-10.75 hidden lg:block",
         animate && "animate-fade-in-up opacity-0 delay-1800",
         isInline &&
-          "lg:hidden static flex animate-none justify-center opacity-100",
+          "static flex animate-none justify-center opacity-100 lg:hidden",
       )}
     >
       {socialMedia.map(({ name, icon: Icon, href }, index) => {
@@ -39,7 +39,7 @@ function Social({ variant, animate = true }: SocialProps) {
               href={href}
               title={name}
               className={cn(
-                "hover:text-brand block w-fit p-2.5 transition duration-150 ease-in hover:-translate-y-1 hover:cursor-pointer",
+                "hover:text-green block w-fit p-2.5 transition duration-150 ease-in hover:-translate-y-1 hover:cursor-pointer",
                 isInline && "mb-2.5 p-3.75",
               )}
             >
@@ -49,7 +49,7 @@ function Social({ variant, animate = true }: SocialProps) {
         );
       })}
       {!isInline && (
-        <span className="bg-text mt-5 ml-5 block h-22.5 w-px"></span>
+        <span className="bg-slate mt-5 ml-5 block h-22.5 w-px"></span>
       )}
     </ul>
   );

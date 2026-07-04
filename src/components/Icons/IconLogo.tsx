@@ -17,7 +17,7 @@ export const IconLogo = ({
 }: IconLogoProps) => {
   return (
     <svg
-      className={cn("text-brand", animate && "animate-scale-down")}
+      className={cn("text-green", animate && "animate-scale-down")}
       width={width}
       height={height}
       viewBox="65 8 230 264"

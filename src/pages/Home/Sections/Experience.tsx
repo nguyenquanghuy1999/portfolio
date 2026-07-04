@@ -56,7 +56,7 @@ function Experience() {
         >
           <span
             className={cn(
-              "bg-brand absolute bottom-0 h-0.5 w-[50%] rounded-2xl transition-all duration-300 ease-out md:top-0 md:h-12.5 md:w-0.5",
+              "bg-green absolute bottom-0 h-0.5 w-[50%] rounded-2xl transition-all duration-300 ease-out md:top-0 md:h-12.5 md:w-0.5",
             )}
             style={isMobile ? { left: line.left } : { top: line.top }}
           ></span>
@@ -67,9 +67,9 @@ function Experience() {
                 tabRefs.current[index] = el;
               }}
               className={cn(
-                "hover:text-brand hover:bg-surface flex h-12.5 min-w-[50%] cursor-pointer items-center justify-center border-b-2 border-b-[#233554] transition duration-300 ease-out",
+                "hover:text-green hover:bg-light-navy flex h-12.5 min-w-[50%] cursor-pointer items-center justify-center border-b-2 border-b-[#233554] transition duration-300 ease-out",
                 "md:w-34.5 md:justify-start md:border-b-0 md:border-l-2 md:border-l-[#233554] md:pl-4 md:text-left",
-                tabItemCurrent === job.company && "bg-surface text-brand",
+                tabItemCurrent === job.company && "bg-light-navy text-green",
               )}
               onClick={() => handleTabItemClick(job.company, index)}
             >
@@ -84,14 +84,14 @@ function Experience() {
             tabPaneActive && "animate-fade-in",
           )}
         >
-          <h3 className="text-heading text-[21px]">
+          <h3 className="text-lightest-slate text-[21px]">
             {jobs[tabIndex].position}
           </h3>
           <p className="mt-1 text-sm text-[#A8B2D1]">{jobs[tabIndex].range}</p>
           <ul className="mt-6.25">
             {jobs[tabIndex].description.map((item, index) => (
               <li key={index} className="relative pb-2.75 pl-7">
-                <span className="text-brand absolute left-0">▹</span>
+                <span className="text-green absolute left-0">▹</span>
                 {item}
               </li>
             ))}

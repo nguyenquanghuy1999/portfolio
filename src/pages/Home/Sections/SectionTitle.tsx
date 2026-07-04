@@ -9,10 +9,10 @@ function SectionTitle({
 }) {
   return (
     <div className="mb-10 flex items-center">
-      <span className="text-brand mt-1 mr-2 text-2xl">{number}. </span>
+      <span className="text-green mt-1 mr-2 text-2xl">{number}. </span>
       <h2
         className={cn(
-          "text-heading text-[26px] font-medium text-nowrap md:text-3xl",
+          "text-lightest-slate text-[26px] font-medium text-nowrap md:text-3xl",
         )}
       >
         {title}

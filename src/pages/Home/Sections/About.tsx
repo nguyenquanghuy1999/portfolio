@@ -37,7 +37,7 @@ function About() {
                 key={index}
                 className={cn("relative mb-1 w-[50%] pl-5 text-sm md:w-42.5")}
               >
-                <span className="text-brand absolute left-0">▹</span>
+                <span className="text-green absolute left-0">▹</span>
                 {skill}
               </li>
             ))}
@@ -51,7 +51,7 @@ function About() {
         >
           <div
             className={cn(
-              "border-brand absolute inset-0 translate-4 rounded-md border-2 group-hover:translate-5",
+              "border-green absolute inset-0 translate-4 rounded-md border-2 group-hover:translate-5",
             )}
           ></div>
           <img

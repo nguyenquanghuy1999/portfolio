@@ -75,7 +75,7 @@ export default function Menu() {
       <div className="relative z-2">
         {open ? (
           <button
-            className="text-brand animate-half-spin absolute right-0 -mr-2.5 h-fit translate-y-[-50%] cursor-pointer p-2.5 text-[30px]"
+            className="text-green animate-half-spin absolute right-0 -mr-2.5 h-fit translate-y-[-50%] cursor-pointer p-2.5 text-[30px]"
             onClick={closeMenu}
           >
             <RiCloseLargeFill />
@@ -99,7 +99,7 @@ export default function Menu() {
             <div
               key={open ? "open" : "close"}
               className={cn(
-                "bg-surface absolute right-0 h-full w-full",
+                "bg-light-navy absolute right-0 h-full w-full",
                 open ? "animate-slide-in-right" : "animate-slide-out-right",
               )}
               onAnimationEnd={handleAnimationEnd}
@@ -111,7 +111,7 @@ export default function Menu() {
                     title="Resume"
                     target="_blank"
                     href={Resume}
-                    className="bg-surface h-12.5 min-w-38.25 text-lg"
+                    className="bg-light-navy h-12.5 min-w-38.25 text-lg"
                   />
                 </div>
               </div>

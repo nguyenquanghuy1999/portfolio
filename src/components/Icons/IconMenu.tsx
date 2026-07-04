@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 export const IconMenu = ({
   className,
   ...props
@@ -8,8 +10,7 @@ export const IconMenu = ({
       viewBox="0 0 448 512"
       width="30px"
       height="30px"
-      className={className}
-      fill="var(--color-brand)"
+      className={cn("fill-green", className)}
       {...props}
     >
       <path

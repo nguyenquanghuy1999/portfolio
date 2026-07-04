@@ -21,12 +21,12 @@ function ButtonLink({
         shouldAnimate && "animate-fade-in-down opacity-0 delay-800",
       )}
     >
-      <div className={cn("bg-brand absolute inset-0 rounded-sm")}></div>
+      <div className={cn("bg-green absolute inset-0 rounded-sm")}></div>
       <a
         href={href}
         target={target}
         className={cn(
-          "text-brand bg-bg relative flex h-10 min-w-20.25 items-center justify-center rounded-sm border border-current px-2.5 text-sm text-nowrap transition duration-300 hover:-translate-1",
+          "text-green bg-navy relative flex h-10 min-w-20.25 items-center justify-center rounded-sm border border-current px-2.5 text-sm text-nowrap transition duration-300 hover:-translate-1",
           className,
         )}
       >

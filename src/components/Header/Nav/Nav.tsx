@@ -33,10 +33,10 @@ function Nav({ onItemClick }: NavProps) {
         <li
           key={index}
           className={cn(
-            "hover:text-brand text-heading text-lg md:text-lg lg:text-sm",
+            "hover:text-green text-lightest-slate text-lg md:text-lg lg:text-sm",
             shouldAnimate &&
               "animate-fade-in-down opacity-0 transition duration-300 ease-in",
-            navIndex === index && "text-brand",
+            navIndex === index && "text-green",
           )}
           style={{
             animationDelay: shouldAnimate ? `${index * 0.2}s` : "",
@@ -48,7 +48,7 @@ function Nav({ onItemClick }: NavProps) {
             onClick={() => handleNavItemClick(index)}
           >
             <span
-              className={cn("text-brand block text-base lg:inline lg:text-sm")}
+              className={cn("text-green block text-base lg:inline lg:text-sm")}
             >{`0${index + 1}. `}</span>
             {navItem}
           </a>

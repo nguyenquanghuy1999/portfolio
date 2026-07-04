@@ -38,7 +38,7 @@ function Header() {
         "fixed inset-0 z-1 flex items-center justify-between px-6.25 transition-all duration-300 ease-in-out md:px-10 lg:px-12.5",
         hidden && "-top-25",
         isOnTop
-          ? "bg-bg h-25 shadow-none"
+          ? "bg-navy h-25 shadow-none"
           : "bg-[rgba(10, 25, 47, 0.85)] h-17.5 shadow-lg backdrop-blur-[10px]",
       )}
     >

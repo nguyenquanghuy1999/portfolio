@@ -5,14 +5,14 @@ function Hero() {
     <>
       <p
         className={cn(
-          "text-brand animate-fade-in-up opacity-0 delay-200 lg:delay-1000",
+          "text-green animate-fade-in-up opacity-0 delay-200 lg:delay-1000",
         )}
       >
         Hi, my name is
       </p>
       <h1
         className={cn(
-          "text-heading animate-fade-in-up text-[clamp(40px,8vw,80px)] font-medium opacity-0 delay-400 lg:delay-1200",
+          "text-lightest-slate animate-fade-in-up text-[clamp(40px,8vw,80px)] font-medium opacity-0 delay-400 lg:delay-1200",
         )}
       >
         Huy Nguyen.
