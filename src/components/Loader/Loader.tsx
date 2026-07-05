@@ -1,8 +1,11 @@
 import { IconLogo } from "../Icons/IconLogo";
 
-function Loader() {
+function Loader({ finishLoading }: { finishLoading: () => void }) {
   return (
-    <div className="bg-dark-navy fixed inset-0 flex items-center justify-center transition-all duration-300 ease-linear">
+    <div
+      className="bg-dark-navy animate-loading-fade-out fixed inset-0 flex items-center justify-center"
+      onAnimationEnd={finishLoading}
+    >
       <IconLogo
         animate
         width="100"
