@@ -2,6 +2,7 @@ import { jobs } from "@/data";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import SectionTitle from "./SectionTitle";
+import Section from "./Section";
 
 function Experience() {
   const [tabItemCurrent, setTabItemCurrent] = useState(jobs[0].company);
@@ -46,7 +47,10 @@ function Experience() {
   };
 
   return (
-    <>
+    <Section
+      id="experience"
+      className="max-w-175 md:max-w-full lg:max-w-175 lg:px-0"
+    >
       <SectionTitle number={"02"} title="Experience" />
       <div className={cn("flex flex-col md:flex-row")}>
         <ul
@@ -98,7 +102,7 @@ function Experience() {
           </ul>
         </div>
       </div>
-    </>
+    </Section>
   );
 }
 export default Experience;

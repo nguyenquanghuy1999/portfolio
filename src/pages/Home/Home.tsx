@@ -7,7 +7,6 @@ import Contact from "./Sections/Contact";
 import Experience from "./Sections/Experience";
 import Hero from "./Sections/Hero";
 import Projects from "./Sections/Projects";
-import Section from "./Sections/Section";
 
 function Home() {
   const { hash } = useLocation();
@@ -20,24 +19,11 @@ function Home() {
 
   return (
     <div className="min-[1023px]:px-25">
-      <Section className="h-screen justify-center pt-0! pb-0!">
-        <Hero />
-      </Section>
-      <Section id="about" className="max-w-225">
-        <About />
-      </Section>
-      <Section
-        id="experience"
-        className="max-w-175 md:max-w-full lg:max-w-175 lg:px-0"
-      >
-        <Experience />
-      </Section>
-      <Section id="work" className="max-w-225">
-        <Projects />
-      </Section>
-      <Section id="contact" className="max-w-150">
-        <Contact />
-      </Section>
+      <Hero />
+      <About />
+      <Experience />
+      <Projects />
+      <Contact />
       <Social />
       <Email />
     </div>

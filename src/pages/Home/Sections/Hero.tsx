@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils";
+import Section from "./Section";
 
 function Hero() {
   return (
-    <>
+    <Section className="h-screen justify-center pt-0! pb-0!">
       <p
         className={cn(
           "text-green animate-fade-in-up opacity-0 delay-200 lg:delay-1000",
@@ -33,7 +34,7 @@ function Hero() {
         designing) exceptional digital experiences. Currently, I’m focused on
         building modern, accessible, and user-centered web applications.
       </p>
-    </>
+    </Section>
   );
 }
 export default Hero;

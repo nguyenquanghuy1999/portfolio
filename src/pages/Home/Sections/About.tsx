@@ -1,6 +1,7 @@
 import avatar from "@/assets/images/avatar.jpg";
 import { cn } from "@/lib/utils";
 import SectionTitle from "./SectionTitle";
+import Section from "./Section";
 
 const paragraphs = [
   "Hello! My name is Huy and I’m passionate about building digital experiences that blend thoughtful design with solid engineering.",
@@ -21,7 +22,7 @@ const skills = [
 
 function About() {
   return (
-    <>
+    <Section id="about" className="max-w-225">
       <SectionTitle number={"01"} title="About Me" />
       <div className={cn("flex flex-col justify-between lg:flex-row")}>
         <div className={cn("mr-0 lg:mr-10")}>
@@ -62,7 +63,7 @@ function About() {
           />
         </div>
       </div>
-    </>
+    </Section>
   );
 }
 export default About;
