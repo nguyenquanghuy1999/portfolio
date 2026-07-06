@@ -40,7 +40,7 @@ export const IconLogo = ({
             attributeName="stroke-dashoffset"
             from="750"
             to="0"
-            dur="1s"
+            dur="0.7s"
             fill="freeze"
           />
         )}
@@ -61,8 +61,8 @@ export const IconLogo = ({
               attributeName="opacity"
               from="0"
               to="1"
-              begin="1s"
-              dur="0.7s"
+              begin="1.3s"
+              dur="1s"
               fill="freeze"
             />
           )}
