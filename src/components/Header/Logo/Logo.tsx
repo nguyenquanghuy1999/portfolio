@@ -7,10 +7,10 @@ function Logo() {
       onClick={() => (window.location.href = "/")}
     >
       <div className="absolute mt-2">
-        <IconLogo className="fill-green" />
+        <IconLogo fill="var(--color-green)" />
       </div>
       <div className="absolute mt-2 transition duration-300 hover:-translate-1">
-        <IconLogo text="H" className="fill-navy" />
+        <IconLogo text="H" fill="var(--color-navy)" />
       </div>
     </div>
   );

@@ -6,18 +6,20 @@ type IconLogoProps = {
   height?: string;
   className?: string;
   animate?: boolean;
+  fill?: string;
 };
 
 export const IconLogo = ({
   text,
   width = "55",
   height = "55",
+  fill,
   className,
   animate = false,
 }: IconLogoProps) => {
   return (
     <svg
-      className={cn("text-green", animate && "animate-scale-down")}
+      className={cn("text-green", animate && "animate-scale-down", className)}
       width={width}
       height={height}
       viewBox="65 8 230 264"
@@ -25,7 +27,7 @@ export const IconLogo = ({
     >
       <polygon
         points="180,15 72,77 72,202 180,265 288,202 288,77"
-        className={className}
+        fill={fill}
         strokeLinejoin="round"
         strokeLinecap="round"
         style={{

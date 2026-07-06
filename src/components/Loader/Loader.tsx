@@ -11,7 +11,7 @@ function Loader({ finishLoading }: { finishLoading: () => void }) {
         width="100"
         height="100"
         text="H"
-        className="fill-dark-navy"
+        fill="var(--color-dark-navy)"
       />
     </div>
   );
