@@ -55,6 +55,7 @@ export const IconLogo = ({
           dominantBaseline="middle"
           fill="currentColor"
           fontSize="110"
+          fontWeight="500"
           opacity={animate ? 0 : 1}
         >
           {text}
