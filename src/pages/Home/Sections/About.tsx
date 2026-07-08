@@ -47,7 +47,7 @@ function About() {
 
         <div
           className={cn(
-            "group relative m-auto mt-13 size-69 *:transition *:duration-300 *:ease-in-out md:size-75 lg:m-0",
+            "group relative m-auto mt-13 size-fit *:transition *:duration-300 *:ease-in-out lg:m-0",
           )}
         >
           <div
@@ -58,7 +58,7 @@ function About() {
           <img
             src={avatar}
             className={cn(
-              "absolute size-full rounded-md object-cover group-hover:-translate-1",
+              "relative size-full max-h-75 max-w-75 rounded-md object-cover group-hover:-translate-1 md:size-75",
             )}
           />
         </div>
